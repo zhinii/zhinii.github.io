@@ -7,7 +7,7 @@ for(const family of ['dovetail','tenon'])for(const shape of ['oval','rectangle',
 }
 const p=newProject();p.pieces.push({...newPiece(1),length:30,width:18,turn:30});let items=layout(p);assert.deepEqual(items[0].end,[items[1].pose.x,items[1].pose.y]);assert.equal(items[0].endAngle,items[1].pose.a);assert.equal(validate(p).filter(x=>x.level==='error').length,0,'Mating parts should not collide');
 const loop=fitLoop(newProject('ring'));assert(closure(loop).canClose);loop.closed=true;assert.equal(validate(loop).filter(x=>x.level==='error').length,0,'Closed ring should be collision free');for(const item of layout(loop))inspect(mesh(item.local.outer,item.local.holes,loop.connector.thickness));
-loop.pieces[0].length+=5;assert(validate(loop).some(x=>x.text.includes('no longer meets')));
+loop.pieces[0].length+=5;assert(validate(loop).some(x=>x.code==='closure'));
 const config=normalize({...p,connector:{...p.connector,neck:6},pieces:[{...newPiece(),width:1}]});assert(config.pieces[0].width>=connector(config.connector).minWidth);
 const restored=parseProject(JSON.stringify(p));assert.equal(restored.pieces.length,2);assert.throws(()=>parseProject('{"version":2}'));
 const stl=binarySTL(mesh(items[0].local.outer,items[0].local.holes,3));assert.equal(stl.length,84+50*new DataView(stl.buffer).getUint32(80,true));

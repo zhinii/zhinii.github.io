@@ -50,6 +50,8 @@ export function linkGeometry(piece,config,incoming,outgoing,holeMode='none',hole
 }
 export function worldMesh(item){if(!item.worldFaces)item.worldFaces=item.local.faces.map(f=>f.map(p=>applyPose(p,item.pose3)));return item.worldFaces;}
 export function meshBounds(faces){const b={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};for(const f of faces)for(const p of f)for(let k=0;k<3;k++){b.min[k]=Math.min(b.min[k],p[k]);b.max[k]=Math.max(b.max[k],p[k]);}return b;}
+export function previewWorldMesh(item){return item.previewWorldFaces??=item.local.previewFaces?item.local.previewFaces.map(f=>f.map(p=>applyPose(p,item.pose3))):worldMesh(item);}
+export function previewBounds3(items){const b=meshBounds(items.flatMap(previewWorldMesh));return{minX:b.min[0],maxX:b.max[0],minY:b.min[1],maxY:b.max[1],minZ:b.min[2],maxZ:b.max[2]};}
 export function bounds3(items){const b={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};for(const it of items){const a=meshBounds(worldMesh(it));for(let k=0;k<3;k++){b.min[k]=Math.min(b.min[k],a.min[k]);b.max[k]=Math.max(b.max[k],a.max[k]);}}return{minX:b.min[0],maxX:b.max[0],minY:b.min[1],maxY:b.max[1],minZ:b.min[2],maxZ:b.max[2]};}
 export function printMesh(item){const faces=item.local.faces,b=meshBounds(faces);return faces.map(f=>f.map(p=>vSub(p,b.min)));}
 const boxOverlap=(a,b)=>a.min.every((v,i)=>v<b.max[i]-1e-5&&a.max[i]>b.min[i]+1e-5);

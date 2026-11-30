@@ -1,4 +1,4 @@
-import {body,mesh,newPiece,normalize,clamp,rad,normal} from './geometry.js';
+import {body,mesh,newPiece,normalize,clamp,rad,normal,validate} from './geometry.js';
 import {refineMesh,vAdd,vSub,vScale,vDot,vCross,matVec,matMul,transpose3,applyPose,frameAngle,identity3} from './spatial.js';
 
 const pathDistance=(a,b)=>Math.hypot(...vSub(a,b));
@@ -52,13 +52,18 @@ export function allocateLengths(total,weights,min,max=60){
 export function addPathLink(project,defaults={}){
  const p=structuredClone(project),progress=pathProgress(p),min=minimumLink(p);if(p.pieces.length>=32)throw Error('This design supports up to 32 links.');if(progress.remaining<min-.01)throw Error('The path is full. Select a long link and split it to add detail.');
  const desired=clamp(defaults.length||22,min,60);let length=Math.min(desired,progress.remaining);if(progress.remaining-length>0&&progress.remaining-length<min)length=progress.remaining<=60?progress.remaining:progress.remaining-min;
- p.pieces.push({...newPiece(p.pieces.length,p.type),...defaults,id:newPiece().id,length,turn:0,rise:0,lift:0,twist:0});return normalize(p);
+ if(p.path.closed&&p.pieces.length<2){const reserve=(2-p.pieces.length)*min;length=Math.min(length,progress.remaining-reserve);if(length<min)throw Error('This loop needs space for at least three links. Enlarge the path.');}
+ p.pieces.push({...newPiece(p.pieces.length,p.type),...defaults,id:newPiece().id,length,turn:0,rise:0});return normalize(p);
 }
 export function fillPath(project,defaults={}){
- let p=structuredClone(project);const {remaining}=pathProgress(p),min=minimumLink(p);if(remaining<.03)return p;if(remaining<min){if(p.pieces.length&&p.pieces.at(-1).length+remaining<=60){p.pieces.at(-1).length+=remaining;return normalize(p);}throw Error('Shorten a link to make room for another, or enlarge the path.');}
- const lower=Math.max(Math.ceil(remaining/60),p.path.closed?3-p.pieces.length:1),upper=Math.floor(remaining/min);if(lower>upper)throw Error('This closed path needs room for at least three links. Enlarge the path.');
- const count=clamp(Math.round(remaining/(defaults.length||22)),lower,upper);if(count<1||p.pieces.length+count>32)throw Error('Use longer links or a smaller path.');
- for(let i=0;i<count;i++)p.pieces.push({...newPiece(p.pieces.length,p.type),...defaults,id:newPiece().id,length:remaining/count,turn:0,rise:0,lift:0,twist:0});return normalize(p);
+ const p=structuredClone(project),{remaining}=pathProgress(p),min=minimumLink(p);if(remaining<.03)return p;
+ if(remaining<min){if(p.pieces.length&&p.pieces.at(-1).length+remaining<=60){p.pieces.at(-1).length+=remaining;return normalize(p);}throw Error('Shorten a link to make space, or enlarge the path.');}
+ const lower=Math.max(Math.ceil(remaining/60),p.path.closed?3-p.pieces.length:1),upper=Math.min(Math.floor(remaining/min),32-p.pieces.length);
+ if(lower>upper)throw Error(p.pieces.length>=32?'The 32-link limit is reached. Lengthen existing links or reduce the path.':'There is no valid link count for this path. Change its size.');
+ const desired=clamp(Math.round(remaining/(defaults.length||22)),lower,upper),counts=Array.from({length:upper-lower+1},(_,i)=>lower+i).sort((a,b)=>Math.abs(a-desired)-Math.abs(b-desired)||a-b);
+ let first;
+ for(const count of counts){const candidate=structuredClone(p);for(let i=0;i<count;i++)candidate.pieces.push({...newPiece(candidate.pieces.length,p.type),...defaults,id:newPiece().id,length:remaining/count,turn:0,rise:0});const normalized=normalize(candidate);first??=normalized;if(!validate(normalized).some(x=>x.level==='error'&&x.code!=='closure'))return normalized;}
+ return first;
 }
 export function resizePathLink(project,index,length){
  const p=structuredClone(project),progress=pathProgress(p),min=minimumLink(p),n=p.pieces.length;length=clamp(length,min,60);
@@ -72,7 +77,7 @@ export function pathLayout(project,explode=0){
   const piece=project.pieces[i],L=piece.length,T=project.connector.thickness,D=piece.depth,incoming=i>0||closed,outgoing=i<n-1||closed;
   const origin=metrics.sample(start),endWorld=metrics.sample(start+L),r0=pathFrame(metrics.tangent(start),roll),r1=pathFrame(metrics.tangent(start+L),roll+rad(piece.twist||0)),inv=transpose3(r0),pose3={position:vAdd(origin,[i*explode,0,0]),rotation:r0};
   let holes='none';if(!closed&&project.attachments!=='none'){if(i===0)holes='start';if(project.attachments==='ends'&&i===n-1)holes=i===0?'both':'end';}
-  const key=JSON.stringify([project.path.points,project.path.closed,start,roll,piece,project.connector,incoming,outgoing,holes,project.holeDiameter]);let local=pathShapeCache.get(key);
+  const key=JSON.stringify([project.path.points,project.path.closed,start,roll,{...piece,id:undefined,color:undefined},project.connector,incoming,outgoing,holes,project.holeDiameter]);let local=pathShapeCache.get(key);
   if(!local){
    const flat=body({...piece,turn:0},project.connector,incoming,outgoing,holes,project.holeDiameter),zone=Math.min(L*.4,project.connector.depth+project.connector.clearance+1),span=L-2*zone,s0=zone,s1=L-zone,st=start,baseRoll=roll;
    const tangent0=matVec(r0,[1,0,0]),tangent1=matVec(r1,[1,0,0]),a=vAdd(origin,vScale(tangent0,zone)),b=vAdd(endWorld,vScale(tangent1,-zone)),da=vSub(a,metrics.sample(st+s0)),db=vSub(b,metrics.sample(st+s1)),va=vScale(vSub(tangent0,metrics.tangent(st+s0)),span),vb=vScale(vSub(tangent1,metrics.tangent(st+s1)),span),lift=piece.lift||0;
@@ -82,7 +87,7 @@ export function pathLayout(project,explode=0){
    let facesCache,previewCache,foldCache;
    local={...flat,end3:matVec(inv,vSub(endWorld,origin)),rotation:matMul(inv,r1),point,spatial:true,
     get faces(){if(!facesCache){const base=refineMesh(mesh(flat.outer,flat.holes,T),Math.min(2,L/10)),vertices=new Map();facesCache=base.map(f=>f.map(p=>{const k=p.join(',');if(!vertices.has(k))vertices.set(k,point(p));return vertices.get(k);}));}return facesCache;},
-    get previewFaces(){if(!previewCache){const base=refineMesh(mesh(flat.outer,flat.holes,T),Math.min(4,L/5)),vertices=new Map();previewCache=base.map(f=>f.map(p=>{const k=p.join(',');if(!vertices.has(k))vertices.set(k,point(p));return vertices.get(k);}));}return previewCache;},
+    get previewFaces(){if(!previewCache){const base=refineMesh(mesh(flat.outer,flat.holes,T),Math.min(6,L/3)),vertices=new Map();previewCache=base.map(f=>f.map(p=>{const k=p.join(',');if(!vertices.has(k))vertices.set(k,point(p));return vertices.get(k);}));}return previewCache;},
     get folded(){if(foldCache!==undefined)return foldCache;foldCache=false;const eps=.003;for(let j=1;j<20;j++)for(const u of [-.45,0,.45])for(const z of [0,T/2,T]){const p=[L*j/20,piece.width*u,z],v=point(p),d=[0,1,2].map(k=>{const q=[...p];q[k]+=eps;return vScale(vSub(point(q),v),1/eps);});if(vDot(vCross(d[0],d[1]),d[2])<.03){foldCache=true;return true;}}return false;}
    };pathShapeCache.set(key,local);if(pathShapeCache.size>40)pathShapeCache.delete(pathShapeCache.keys().next().value);
   }
