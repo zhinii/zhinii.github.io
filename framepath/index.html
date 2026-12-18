@@ -275,6 +275,108 @@ h2{font-size:18px}.summary{font-size:13px;gap:6px}.summary strong{font-size:14px
  #replaceControl .ico{display:none}
  #editor .pickers .pick{padding:0 7px}
 }
+.languages{display:inline-flex;align-items:stretch;gap:2px;margin-left:22px;padding:3px;border:1px solid #3c4043;border-radius:10px;background:#191b1c}
+.languages button{font-size:14px;min-width:43px;padding:0 9px;min-height:32px;border-radius:7px;color:#bfc3c7}
+.languages button[aria-pressed=true]{background:#34402a;color:var(--lime)}
+.languages button:hover{color:white;background:#383c41}
+.languages button:focus-visible{outline-offset:1px}
+#help{margin-left:12px}
+html:lang(zh){font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html:lang(zh) body{font-family:DM,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html:lang(zh) :is(h1,h2,.button,#start h1){letter-spacing:0}
+html:lang(zh) .guidecopy p{line-height:1.8}
+html:lang(zh) .number{left:0}
+#start .intro{max-width:610px}
+#newReel{background:#25282b;border:1px solid #42454a}
+#newReel:hover{background:#34383b}
+#newControls{text-align:center}
+#newControls .pick{height:46px;font-size:15px}
+#newControls .pickers .pick{flex:1;padding:0 10px}
+#newControls .otherPicker{margin:12px 0 0;font-size:14px}
+#editor .selection{display:flex;min-width:0;align-items:center;gap:12px;flex:1;order:0;margin:0 6px}
+#position{flex:none;color:#eff2f3;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#editor .selection .filename{display:block;margin-left:0;padding-left:12px;flex:1;min-width:0;border-left:1px solid #41454a;line-height:1.4}
+#editor .bar{gap:9px}
+.editActions{display:flex;align-items:center;justify-content:center;gap:7px}
+#editor .editAction,#editor #replaceControl{min-width:0;flex:none;display:inline-flex;justify-content:center;color:#e8eaed;background:#282b2e;border:1px solid #42474b;padding:0 13px;height:42px;border-radius:8px;gap:6px;font-size:14px}
+#editor .editAction:hover,#editor #replaceControl:hover{background:#34383c}
+#editor .editAction .ico{width:16px;height:16px;display:block}
+#editor #appendControl{background:var(--lime);color:#17220d;border-color:transparent;font-size:15px;padding:0 16px;height:44px}
+#editor #appendControl:hover{background:#d1ff95}
+#editor #appendControl .ico{width:18px;height:18px;stroke-width:2.3}
+#editor .editAction.disabled{cursor:default;opacity:.45}
+#editor .editAction.disabled input{cursor:default;pointer-events:none}
+#editor #beforeControl,#editor #afterControl{background:#293227;border-color:#435538;color:var(--lime)}
+#editor #beforeControl:hover,#editor #afterControl:hover{background:#34432e}
+#limitInfo{margin:0 4px 10px;color:var(--lime);font-size:14px}
+#editor .bar h2{flex-shrink:0}
+#editor .timeline{padding-top:14px}
+#editor .bar #reverse{margin-right:2px}
+@media(max-width:1160px){
+ #editor .selection .filename{display:none}
+ #editor .bar{gap:7px}
+ #editor .editAction,#editor #replaceControl{padding:0 10px}
+}
+@media(max-width:960px){
+ #editor .bar{flex-wrap:wrap;row-gap:10px}
+ #editor .selection .filename{display:block}
+ #editor .editActions{order:3;width:100%;flex-basis:100%}
+ #editor .editActions .editAction,#editor .editActions #replaceControl{flex:1;height:44px}
+ #editor .bar h2{margin-right:0}
+}
+@media(max-width:700px){
+ #editor .selection .filename{display:none}
+ #editor .actions{gap:8px;justify-content:flex-start}
+ #editor #clear{margin-right:auto}
+ #editor #newReel,#editor #appendControl{font-size:14px;padding:0 11px;height:44px}
+ #editor .bar h2{margin-right:0}
+ #editor .selection{margin:0 4px}
+ #editor .editActions .editAction,#editor .editActions #replaceControl{padding:0 4px;font-size:14px;gap:3px}
+ #editor .project{margin-top:14px}
+ #start .intro{max-width:380px}
+ .languages{margin-left:8px}
+ #help{padding:8px;margin-left:6px}
+ #help span{display:none}
+ #help .ico{width:22px;height:22px}
+ .languages button{min-height:34px}
+}
+@media(max-width:540px){
+ .editActions{gap:6px}
+ #editor .editActions .editAction .ico{display:none}
+ #editor .bar #reverse span{display:none}
+ #editor .bar #reverse{margin-right:0;padding:6px}
+ #editor .bar h2{font-size:17px;gap:6px}
+ #position{font-size:13px}
+ #editor .selection{margin:0 2px}
+ #editor .bar{gap:6px;row-gap:9px}
+ #editor .timeline{padding:11px}
+ #editor .timeline .count{min-width:25px}
+ #newControls .pickers .pick{padding:0 6px;font-size:14px}
+ #newControls .pickers .pick .ico{display:none}
+}
+@media(max-width:390px){
+ #editor .editActions .editAction,#editor .editActions #replaceControl{font-size:13px;padding:0 2px}
+ #editor .actions{gap:5px}
+ #editor #newReel,#editor #appendControl{padding:0 8px;font-size:13px}
+ #editor #clear .ico{display:none}
+ #editor .bar #reverse{padding:0;width:27px}
+ #editor .timeline .bar{column-gap:4px}
+ #editor .bar h2{font-size:16px;gap:4px}
+ #editor .timeline .count{padding:0 4px}
+ #position{font-size:12px}
+ #editor .selection{margin:0}
+ #editor .bar .bordered{width:26px}
+ #newControls .otherPicker{flex-wrap:wrap;gap:0 4px}
+}
+@media(max-width:350px){
+ .editActions{gap:4px}
+ #editor .editActions .editAction,#editor .editActions #replaceControl{font-size:12px}
+ #editor .bar h2 .count{display:none}
+ #editor #appendControl .ico{display:none}
+ .languages button{min-width:38px;padding:0 6px}
+}
+#stage:disabled{opacity:1;cursor:default}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /*
@@ -409,10 +511,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <svg viewBox="0 0 40 36" width="39" height="36" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M4 11v14M10 7v22"/><path fill="currentColor" fill-rule="evenodd" d="M15 7Q15 3 19 3h16q4 0 4 4v22q0 4-4 4H19q-4 0-4-4ZM23 12v12l10-6Z"/></svg>
     Framepath
   </div>
-  <span class="tagline">Image sequence to video</span>
+  <span class="tagline"><span data-t="product">Image sequence to video</span></span>
   <div class="fill"></div>
-  <span class="local"><svg class="ico"><use href="#i-lock"/></svg>Files stay on this device</span>
-  <button id="help" class="quiet"><svg class="ico"><use href="#i-help"/></svg>Quick guide</button>
+  <span class="local"><svg class="ico"><use href="#i-lock"/></svg><span data-t="device">Files stay on this device</span></span>
+  <div class="languages" role="group" data-aria="languages" aria-label="Language">
+    <button type="button" lang="en" id="english" aria-label="English" aria-pressed="true">EN</button>
+    <button type="button" lang="zh-Hans" id="chinese" aria-label="简体中文" aria-pressed="false">中文</button>
+  </div>
+  <button id="help" class="quiet" data-aria="guide" data-tip="guide"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span data-t="guide">Quick guide</span></button>
 </div></header>
 <main class="wrap">
   <section id="start" aria-labelledby="startTitle">
@@ -432,124 +538,231 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <path d="M79 50q0-4 3-2l21 12q3 2 0 4L82 76q-3 2-3-2Z" fill="#c1f874"/>
         </g>
       </svg>
-      <h1 id="startTitle">Turn images into a video</h1>
-      <p class="intro">Drop up to 400 numbered images or a ZIP file here.</p>
+      <h1 data-t="start" id="startTitle">Turn images into a video</h1>
+      <p class="intro" data-t="intro">Start with one image, a numbered sequence or a ZIP. Up to 400 frames.</p>
       <div id="startControls">
+       <div id="importInputs">
         <div id="pickers" class="pickers">
-          <label id="zipControl" class="button pick"><svg class="ico" aria-hidden="true"><use href="#i-zip"/></svg><span>Choose ZIP</span><input id="zipPicker" type="file" accept="application/zip" autocomplete="off" aria-label="Choose ZIP"></label>
-          <label id="imageControl" class="button pick"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span>Choose images</span><input id="imagePicker" type="file" accept="image/*" multiple autocomplete="off" aria-label="Choose images"></label>
+          <label id="zipControl" class="button pick"><svg class="ico" aria-hidden="true"><use href="#i-zip"/></svg><span data-t="zip">Choose ZIP</span><input id="zipPicker" type="file" accept="application/zip" autocomplete="off" aria-label="Choose ZIP" data-aria="zip"></label>
+          <label id="imageControl" class="button pick"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span data-t="images">Choose images</span><input id="imagePicker" type="file" accept="image/*" multiple autocomplete="off" aria-label="Choose images" data-aria="images"></label>
         </div>
+      <p class="otherPicker"><span data-t="trouble">Picker not opening?</span> <label class="pick"><span data-t="browse">Browse all files</span><input id="allPicker" type="file" aria-label="Browse all files" data-aria="browse" autocomplete="off"></label></p>
+       </div>
       </div>
-      <p class="otherPicker">Picker not opening? <label class="pick"><span>Browse all files</span><input id="allPicker" type="file" aria-label="Browse all files" autocomplete="off"></label></p>
     </div>
     <div class="panel sampleRow">
       <div class="sampleInfo">
         <span class="sampleIcon"><svg class="ico" aria-hidden="true"><use href="#i-frames"/></svg></span>
-        <div><h2>Maze Run sample</h2><p>40 frames · 10 fps · 4 seconds</p></div>
+        <div><h2><span data-t="demoTitle">Maze Run sample</span></h2><p><span data-t="demoInfo">40 frames · 10 fps · 4 seconds</span></p></div>
       </div>
       <div class="sampleActions">
-        <a class="quiet button" download href="./Maze_Run_40_Frames.zip"><svg class="ico"><use href="#i-download"/></svg>Sample ZIP</a>
-        <button class="button" id="sample"><svg class="ico"><use href="#i-play"/></svg>Load sample</button>
+        <a class="quiet button" download href="./Maze_Run_40_Frames.zip"><svg class="ico"><use href="#i-download"/></svg><span data-t="demoZip">Sample ZIP</span></a>
+        <button class="button" id="sample"><svg class="ico"><use href="#i-play"/></svg><span data-t="loadDemo">Load sample</span></button>
       </div>
     </div>
-    <footer><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Files stay on this device. Leaving or reloading clears the workspace.</footer>
+    <footer><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span data-t="privacy">Files stay on this device. Leaving or reloading clears the workspace.</span></footer>
   </section>
   <div id="editor" hidden>
   <div class="project">
-    <div class="heading"><h1 id="title" tabindex="-1"></h1><span id="sampleTag" class="chip" hidden>Sample</span></div>
+    <div class="heading"><h1 id="title" tabindex="-1"></h1><span id="sampleTag" class="chip" hidden></span></div>
     <div class="actions" id="editorControls">
-      <button id="clear" class="quiet" title="Clear this sequence"><svg class="ico"><use href="#i-x"/></svg>Clear</button>
+      <button id="clear" class="quiet" data-tip="clearAll"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-t="clear">Clear</span></button>
+      <button id="newReel" class="button"><span data-t="newReel">New sequence</span></button>
+      <label class="pick editAction append" id="appendControl"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="append">Add to end</span><input type="file" id="appendPicker" data-action="append" accept="image/*" autocomplete="off" aria-describedby="position current" aria-label="Add to end" data-aria="append"></label>
     </div>
   </div>
-  <section class="layout" aria-label="Video workspace">
+  <section class="layout" aria-label="Video workspace" data-aria="workspace">
     <div id="player" class="panel">
-      <button id="stage" aria-label="Play preview" title="Play or pause preview"><canvas width="640" height="360" id="screen"></canvas></button>
+      <button id="stage" aria-label="Play preview" title="Play or pause preview" data-tip="togglePreview"><canvas width="640" height="360" id="screen"></canvas></button>
       <div class="transport">
-        <button title="Previous frame (left arrow)" aria-label="Previous frame" id="prev" class="iconbtn"><svg class="ico"><use href="#i-prev"/></svg></button>
+        <button title="Previous frame (left arrow)" data-tip="prevKey" aria-label="Previous frame" data-aria="previous" id="prev" class="iconbtn"><svg class="ico"><use href="#i-prev"/></svg></button>
         <button title="Play (space)" id="play" aria-label="Play" class="iconbtn"><svg class="ico"><use href="#i-play"/></svg></button>
-        <button title="Next frame (right arrow)" id="next" aria-label="Next frame" class="iconbtn"><svg class="ico"><use href="#i-next"/></svg></button>
+        <button title="Next frame (right arrow)" data-tip="nextKey" id="next" aria-label="Next frame" data-aria="next" class="iconbtn"><svg class="ico"><use href="#i-next"/></svg></button>
         <div class="elapsed"><span id="now">0:00.0</span><span class="sep"> / </span><span id="end">0:00.0</span></div>
-        <input id="scrub" type="range" aria-label="Current frame" value="0" min="0" max="0">
-        <button id="loop" title="Loop preview" aria-label="Loop preview" aria-pressed="true" class="iconbtn"><svg class="ico"><use href="#i-repeat"/></svg></button>
+        <input id="scrub" type="range" aria-label="Current frame" data-aria="current" value="0" min="0" max="0">
+        <button id="loop" title="Loop preview" data-tip="loop" aria-label="Loop preview" data-aria="loop" aria-pressed="true" class="iconbtn"><svg class="ico"><use href="#i-repeat"/></svg></button>
         <button id="expand" title="Full screen" aria-label="Full screen" class="iconbtn"><svg class="ico"><use href="#i-expand"/></svg></button>
       </div>
     </div>
     <section class="panel settings" aria-labelledby="settings-title">
-      <h2 id="settings-title"><svg class="ico"><use href="#i-gear"/></svg>Export settings</h2>
+      <h2 id="settings-title"><svg class="ico"><use href="#i-gear"/></svg><span data-t="settings">Export settings</span></h2>
       <div class="fields">
         <div>
-          <label for="fps">Frame rate</label>
+          <label for="fps"><span data-t="rate">Frame rate</span></label>
           <div class="field rate">
-            <button id="minus" aria-label="Decrease frame rate" class="iconbtn"><svg class="ico"><use href="#i-minus"/></svg></button>
-            <div class="number"><input type="number" inputmode="numeric" min="1" max="60" value="10" id="fps"><span>fps</span></div>
-            <button id="plus" aria-label="Increase frame rate" class="iconbtn"><svg class="ico"><use href="#i-plus"/></svg></button>
+            <button id="minus" aria-label="Decrease frame rate" data-aria="slower" class="iconbtn"><svg class="ico"><use href="#i-minus"/></svg></button>
+            <div class="number"><input type="number" inputmode="numeric" min="1" max="60" value="10" id="fps"><span><span data-t="fps">fps</span></span></div>
+            <button id="plus" aria-label="Increase frame rate" data-aria="faster" class="iconbtn"><svg class="ico"><use href="#i-plus"/></svg></button>
           </div>
         </div>
         <div>
-          <label for="size">Resolution</label>
+          <label for="size"><span data-t="resolution">Resolution</span></label>
           <div class="field select"><select id="size"><option value="src">Source</option></select><svg class="ico"><use href="#i-down"/></svg></div>
         </div>
         <div>
-          <label for="format">Video format</label>
+          <label for="format"><span data-t="format">Video format</span></label>
           <div class="field select"><select id="format"><option value="mp4">MP4 (H.264)</option><option value="webm">WebM (VP8)</option></select><svg class="ico"><use href="#i-down"/></svg></div>
           <p id="encodingNote" hidden></p>
         </div>
       </div>
-      <div class="summary"><span><svg class="ico"><use href="#i-clock"/></svg>Duration</span><strong id="duration">0.00 s</strong></div>
-      <button id="export" class="button primary" disabled><svg class="ico"><use href="#i-download"/></svg><span>Export video</span></button>
+      <div class="summary"><span><svg class="ico"><use href="#i-clock"/></svg><span data-t="duration">Duration</span></span><strong id="duration">0.00 s</strong></div>
+      <button id="export" class="button primary" disabled><svg class="ico"><use href="#i-download"/></svg><span><span data-t="export">Export video</span></span></button>
     </section>
   </section>
-  <section class="panel timeline" aria-label="Frame sequence">
+  <section class="panel timeline" aria-label="Frame sequence" data-aria="timeline">
     <div class="bar">
-      <h2>Frames <span class="count" id="count">0</span></h2>
-      <div class="selection">
-        <span class="filename" id="current"></span>
-        <label id="replaceControl" class="pick">
-          <svg class="ico" aria-hidden="true"><use href="#i-image"/></svg>
-          <span id="replaceLabel">Replace frame <b id="position">1</b></span>
-          <input type="file" id="replacePicker" accept="image/*" autocomplete="off" aria-labelledby="replaceLabel" aria-describedby="current">
-        </label>
-        <span class="sr" id="editResult" role="status"></span>
+      <h2><span data-t="frames">Frames</span> <span class="count" id="count">0</span></h2>
+      <div class="selection"><span id="position"></span><span class="filename" id="current"></span></div>
+      <div id="editActions" class="editActions" role="group" data-aria="edits">
+        <label class="pick editAction before" id="beforeControl"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="before">Insert before</span><input type="file" id="beforePicker" data-action="before" accept="image/*" autocomplete="off" aria-describedby="position current" aria-label="Insert before" data-aria="before"></label>
+        <label class="pick editAction replace" id="replaceControl"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span data-t="replace">Replace</span><input type="file" id="replacePicker" data-action="replace" accept="image/*" autocomplete="off" aria-describedby="position current" aria-label="Replace" data-aria="replace"></label>
+        <label class="pick editAction after" id="afterControl"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="after">Insert after</span><input type="file" id="afterPicker" data-action="after" accept="image/*" autocomplete="off" aria-describedby="position current" aria-label="Insert after" data-aria="after"></label>
       </div>
-      <button id="reverse" class="quiet" title="Reverse the frame order" aria-label="Reverse order" aria-pressed="false"><svg class="ico"><use href="#i-swap"/></svg><span>Reverse</span></button>
-      <button class="iconbtn bordered" aria-label="Scroll frames left" id="back"><svg class="ico"><use href="#i-left"/></svg></button>
-      <button class="iconbtn bordered" aria-label="Scroll frames right" id="forward"><svg class="ico"><use href="#i-right"/></svg></button>
+      <span class="sr" id="editResult" role="status"></span>
+      <button id="reverse" class="quiet" title="Reverse the frame order" data-tip="reverseHint" aria-label="Reverse order" data-aria="reverseLabel" aria-pressed="false"><svg class="ico"><use href="#i-swap"/></svg><span><span data-t="reverse">Reverse</span></span></button>
+      <button class="iconbtn bordered" aria-label="Scroll frames left" data-aria="left" id="back"><svg class="ico"><use href="#i-left"/></svg></button>
+      <button class="iconbtn bordered" aria-label="Scroll frames right" data-aria="right" id="forward"><svg class="ico"><use href="#i-right"/></svg></button>
     </div>
-    <div class="strip" id="strip" role="group" aria-label="Select a frame"></div>
+    <p id="limitInfo" data-t="full" hidden>400-frame limit reached. You can still replace frames.</p>
+    <div class="strip" id="strip" role="group" aria-label="Select a frame" data-aria="select"></div>
   </section>
-  <footer>Select a thumbnail to replace one frame. A new import replaces the whole sequence. Reloading clears it.</footer>
+  <footer data-t="footer">Select a thumbnail to insert or replace a frame. Download your video before reloading.</footer>
   </div>
 </main>
-<div id="drag" hidden><div><svg class="ico"><use href="#i-upload"/></svg>Drop images or a ZIP here</div></div>
-<dialog id="guide" aria-labelledby="guideTitle">
-  <div class="modalhead"><h2 id="guideTitle">Quick guide</h2><button class="iconbtn" aria-label="Close guide" data-close><svg class="ico"><use href="#i-x"/></svg></button></div>
-  <div class="guidecopy">
-  <h3>Import a sequence</h3>
-  <p>Choose up to 400 images, or drop a ZIP anywhere here. A new import replaces the preview. Use PNG, JPEG, WebP, BMP or AVIF images supported by your browser. Keep each file under 96 MB.</p>
-  <p>Use one name prefix, such as run_1, run_2, run_10. Numbers sort in order, even without leading zeros. Missing numbers add no pauses. Each file contributes one still frame.</p>
-  <p>If an archive is missing or the picker won’t open, use <b>Browse all files</b> on the start screen to select a single ZIP without a file type filter.</p>
-  <p>Use <b>Clear</b> to start over. Reloading or leaving the page discards the sequence and any unsaved export. Download your video first.</p>
-  <h3>Check the motion</h3>
-  <p>Press Space to play or pause. Step through the frames with the left and right arrow keys. Loop repeats only the preview. Reverse also changes the export.</p>
-  <h3>Replace one frame</h3>
-  <p>Select its thumbnail, then tap <b>Replace frame</b> and choose one image. The filename can change. Its position, the video size and the timing stay the same. A green dot marks each edited thumbnail.</p>
-  <h3>Export the clip</h3>
-  <p>Duration is the frame count divided by the frame rate. At 10 fps, the 40-frame sample lasts 4 seconds. The first image sets the aspect ratio. Other sizes fit inside it with black padding. Transparency becomes black.</p>
-  <p>Choose MP4 when your browser supports H.264 encoding, or use WebM. Exports are silent. All processing stays on your device.</p>
-  </div>
-  <a class="button secondary" id="guideZip" href="./Maze_Run_40_Frames.zip" download><svg class="ico"><use href="#i-download"/></svg>Download sample ZIP</a>
+<div id="drag" hidden><div><svg class="ico"><use href="#i-upload"/></svg><span id="dropText">Drop images or a ZIP here</span></div></div>
+<dialog id="newDialog" aria-labelledby="newTitle">
+  <div class="modalhead"><h2 id="newTitle" data-t="newReel">New sequence</h2><button class="iconbtn" data-aria="closeNew" data-close><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p data-t="newInfo">Choose images or a ZIP to replace the whole sequence. To keep your frames, close this window and use Add to end.</p>
+  <div id="newControls"></div>
 </dialog>
-<dialog id="busy" aria-labelledby="operation"><h2 id="operation">Reading images</h2><p id="progressText" role="status"></p><progress id="progress" value="0" max="40"></progress><button class="button secondary" id="cancel">Cancel</button></dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="modalhead"><h2 id="guideTitle" data-t="guide">Quick guide</h2><button class="iconbtn" aria-label="Close guide" data-aria="exitGuide" data-close><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="guidecopy">
+    <h3 data-t="guideStart">Start a sequence</h3>
+    <p data-t="guideStartBody">Choose one image, a group of images, or a ZIP. You can also drop files on the page. A new import or drop replaces the whole sequence. Each reel holds up to 400 frames.</p>
+    <p data-t="guideFormat">Use PNG, JPEG, WebP, BMP or AVIF files up to 96 MB each. Numbered files with the same prefix sort in order, for example run_1, run_2, run_10. Each file adds one frame.</p>
+    <p data-t="guidePicker">If the ZIP picker won’t open, try Browse all files on the start screen.</p>
+    <h3 data-t="guideBuild">Build one frame at a time</h3>
+    <p data-t="guideBuildBody">Choose your first image. Use Add to end to keep adding images in the order you choose them. To add one in the middle, select a thumbnail and choose Insert before or Insert after. The inserted frame stays selected.</p>
+    <p data-t="guideReplace">Replace changes only the selected image. A green dot marks inserted or replaced frames. Their filenames do not affect their positions.</p>
+    <h3 data-t="guidePreview">Check the motion</h3>
+    <p data-t="guidePreviewBody">Press Space to play or pause. Use the left and right arrow keys to step through the frames. Loop repeats the preview only. Reverse also changes the exported order.</p>
+    <h3 data-t="guideExport">Export the video</h3>
+    <p data-t="guideExportBody">Duration equals frame count divided by frame rate. At 10 fps, 40 frames last 4 seconds. The first imported image sets the aspect ratio. Other images fit inside it with black padding. Transparent areas become black.</p>
+    <p data-t="guideSave">Choose MP4 if your browser supports H.264, or use WebM. The video has no sound. Download it before you clear the sequence, reload or leave this page.</p>
+  </div>
+  <a class="button secondary" id="guideZip" href="./Maze_Run_40_Frames.zip" download><svg class="ico"><use href="#i-download"/></svg><span data-t="downloadDemo">Download sample ZIP</span></a>
+</dialog>
+<dialog id="busy" aria-labelledby="operation"><h2 id="operation">Reading images</h2><p id="progressText" role="status"></p><progress id="progress" value="0" max="40"></progress><button class="button secondary" id="cancel"><span data-t="cancel">Cancel</span></button></dialog>
 <dialog id="done" aria-labelledby="doneTitle">
-  <div class="modalhead"><h2 id="doneTitle">Video ready</h2><button class="iconbtn" aria-label="Close video" data-close><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="modalhead"><h2 id="doneTitle"><span data-t="done">Video ready</span></h2><button class="iconbtn" aria-label="Close video" data-aria="closeVideo" data-close><svg class="ico"><use href="#i-x"/></svg></button></div>
   <video id="result" controls playsinline preload="metadata" muted></video>
   <p id="details"></p>
   <a id="save" class="button primary" download><svg class="ico"><use href="#i-download"/></svg><span>Download video</span></a>
 </dialog>
-<dialog id="warning" aria-labelledby="warnTitle"><div class="modalhead"><h2 id="warnTitle">Couldn’t import</h2><button class="iconbtn" aria-label="Close message" data-close><svg class="ico"><use href="#i-x"/></svg></button></div><p id="warnText"></p><button class="button secondary" data-close>OK</button></dialog>
+<dialog id="warning" aria-labelledby="warnTitle"><div class="modalhead"><h2 id="warnTitle">Couldn’t import</h2><button class="iconbtn" aria-label="Close message" data-aria="closeMessage" data-close><svg class="ico"><use href="#i-x"/></svg></button></div><p id="warnText"></p><button class="button secondary" data-close><span data-t="ok">OK</span></button></dialog>
 
 <script>
 'use strict';
+// Resolve a shared language link first. No images or preferences go into storage.
+const localeParam=new URLSearchParams(location.search).get('lang');
+let language=localeParam==='zh'||localeParam==='en'?localeParam:
+  (/^zh(?:-|$)/i.test(navigator.language||'')?'zh':'en');
+const strings={
+  product:['Image sequence to video','图片序列转视频'],
+  languages:['Language','语言'],
+  device:['Files stay on this device','文件仅在本机处理'],
+  guide:['Quick guide','使用指南'], exitGuide:['Close guide','关闭指南'],
+  start:['Turn images into a video','用图片制作视频'],
+  intro:['Start with one image, a numbered sequence or a ZIP. Up to 400 frames.','可从一张图片开始，也可以导入一组编号图片或 ZIP 压缩包。最多 400 帧。'],
+  zip:['Choose ZIP','选择 ZIP'], images:['Choose images','选择图片'],
+  trouble:['Picker not opening?','无法打开文件选择器？'], browse:['Browse all files','浏览所有文件'],
+  demoName:['Maze Run','迷宫跑酷'],demoTitle:['Maze Run sample','迷宫跑酷示例'],
+  demoInfo:['40 frames · 10 fps · 4 seconds','40 帧 · 每秒 10 帧 · 4 秒'],
+  demoZip:['Sample ZIP','示例压缩包'],loadDemo:['Load sample','载入示例'],downloadDemo:['Download sample ZIP','下载示例压缩包'],
+  privacy:['Files stay on this device. Leaving or reloading clears the workspace.','文件仅在本机处理。离开或刷新页面后，工作区会清空。'],
+  sample:['Sample','示例'], edited:['Edited','已编辑'],sequence:['Image sequence','图片序列'],
+  clear:['Clear','清空'],clearAll:['Clear this sequence','清空当前序列'],
+  newReel:['New sequence','新建序列'],newInfo:['Choose images or a ZIP to replace the whole sequence. To keep your frames, close this window and use Add to end.','选择图片或 ZIP 压缩包会替换整个序列。若要保留现有帧，请关闭此窗口，点击“添加到末尾”。'],
+  closeNew:['Close new sequence','关闭新建序列窗口'],
+  append:['Add to end','添加到末尾'],before:['Insert before','在前面插入'],after:['Insert after','在后面插入'],replace:['Replace','替换此帧'],
+  appendTip:['Add an image after the last frame','在最后一帧之后添加图片'],
+  beforeTip:['Insert an image before frame {0}','在第 {0} 帧前插入图片'],
+  afterTip:['Insert an image after frame {0}','在第 {0} 帧后插入图片'],
+  replaceTip:['Replace frame {0}','替换第 {0} 帧'],
+  full:['400-frame limit reached. You can still replace frames.','已达 400 帧上限，仍可替换现有帧。'],
+  workspace:['Video workspace','视频工作区'],
+  playPreview:['Play preview','播放预览'],pausePreview:['Pause preview','暂停预览'],
+  togglePreview:['Play or pause preview','播放或暂停预览'],
+  previous:['Previous frame','上一帧'],next:['Next frame','下一帧'],
+  prevKey:['Previous frame (left arrow)','上一帧（左方向键）'],nextKey:['Next frame (right arrow)','下一帧（右方向键）'],
+  play:['Play','播放'],pause:['Pause','暂停'],playKey:['Play (space)','播放（空格键）'],pauseKey:['Pause (space)','暂停（空格键）'],
+  current:['Current frame','当前帧'],loop:['Loop preview','循环预览'],
+  expand:['Full screen','全屏'],contract:['Exit full screen','退出全屏'],
+  settings:['Export settings','导出设置'],rate:['Frame rate','帧率'],fps:['fps','帧/秒'],slower:['Decrease frame rate','降低帧率'],faster:['Increase frame rate','提高帧率'],
+  resolution:['Resolution','分辨率'],source:['Source','原始尺寸'],fit:['Fit','适配尺寸'],format:['Video format','视频格式'],
+  duration:['Duration','时长'],seconds:['{0} s','{0} 秒'],export:['Export video','导出视频'],
+  timeline:['Frame sequence','帧序列'],frames:['Frames','帧序列'],frame:['Frame {0}','第 {0} 帧'],
+  progress:['Frame {0} of {1}','第 {0} 帧，共 {1} 帧'],frameCount:['{0} frames','{0} 帧'],oneFrame:['1 frame','1 帧'],
+  reverse:['Reverse','倒序'],reverseLabel:['Reverse order','反转顺序'],reverseHint:['Reverse the frame order','反转帧顺序'],
+  left:['Scroll frames left','向左滚动帧列表'],right:['Scroll frames right','向右滚动帧列表'],select:['Select a frame','选择一帧'],
+  replaced:['Replaced','已替换'],inserted:['Inserted','已插入'],
+  edits:['Edit selected frame','编辑所选帧'],
+  footer:['Select a thumbnail to insert or replace a frame. Download your video before reloading.','选择缩略图即可插入或替换一帧。请在刷新页面前下载视频。'],
+  drop:['Drop images or a ZIP here','将图片或 ZIP 压缩包拖到此处'],
+  dropNew:['Drop to replace the whole sequence','松开以替换整个序列'],
+  guideStart:['Start a sequence','创建序列'],
+  guideStartBody:['Choose one image, a group of images, or a ZIP. You can also drop files on the page. A new import or drop replaces the whole sequence. Each reel holds up to 400 frames.','选择一张图片、一组图片或一个 ZIP 压缩包，也可将文件拖入页面。重新导入或拖入文件会替换整个序列。每个序列最多 400 帧。'],
+  guideFormat:['Use PNG, JPEG, WebP, BMP or AVIF files up to 96 MB each. Numbered files with the same prefix sort in order, for example run_1, run_2, run_10. Each file adds one frame.','支持 PNG、JPEG、WebP、BMP 和 AVIF，每张图片最大 96 MB。导入时，同一前缀的文件按编号排序，例如 run_1、run_2、run_10。每张图片对应一帧。'],
+  guidePicker:['If the ZIP picker won’t open, try Browse all files on the start screen.','如果无法打开 ZIP 文件选择器，请在起始页点击“浏览所有文件”。'],
+  guideBuild:['Build one frame at a time','逐帧添加图片'],
+  guideBuildBody:['Choose your first image. Use Add to end to keep adding images in the order you choose them. To add one in the middle, select a thumbnail and choose Insert before or Insert after. The inserted frame stays selected.','先选择第一张图片，再点击“添加到末尾”，按选择顺序逐张添加。要在中间加一帧，请选择缩略图，再点击“在前面插入”或“在后面插入”。插入后会自动选中新帧。'],
+  guideReplace:['Replace changes only the selected image. A green dot marks inserted or replaced frames. Their filenames do not affect their positions.','点击“替换此帧”只会更改所选图片。绿点标记已插入或替换的帧。新图片的文件名不会改变帧的位置。'],
+  guidePreview:['Check the motion','预览动画'],
+  guidePreviewBody:['Press Space to play or pause. Use the left and right arrow keys to step through the frames. Loop repeats the preview only. Reverse also changes the exported order.','按空格键播放或暂停。按左右方向键逐帧查看。循环播放仅用于预览，倒序会同时改变导出顺序。'],
+  guideExport:['Export the video','导出视频'],
+  guideExportBody:['Duration equals frame count divided by frame rate. At 10 fps, 40 frames last 4 seconds. The first imported image sets the aspect ratio. Other images fit inside it with black padding. Transparent areas become black.','视频时长等于总帧数除以帧率。例如，每秒播放 10 帧时，40 帧的时长为 4 秒。画面比例由最初导入的第一张图片决定。其他图片会等比缩放，空白和透明区域显示为黑色。'],
+  guideSave:['Choose MP4 if your browser supports H.264, or use WebM. The video has no sound. Download it before you clear the sequence, reload or leave this page.','浏览器支持 H.264 时可选择 MP4，也可使用 WebM。视频不含音频。清空序列、刷新或离开页面前，请先下载视频。'],
+  reading:['Reading images','正在读取图片'],preparing:['Preparing…','正在准备…'],cancel:['Cancel','取消'],cancelling:['Cancelling…','正在取消…'],
+  done:['Video ready','视频已生成'],closeVideo:['Close video','关闭视频'],download:['Download {0}','下载 {0}'],saveVideo:['Download video','下载视频'],
+  failedImport:['Couldn’t import','导入失败'],closeMessage:['Close message','关闭提示'],ok:['OK','确定'],
+  importing:['Importing images','正在导入图片'],loadingSample:['Loading sample','正在载入示例'],
+  inserting:['Inserting frame {0}','正在插入第 {0} 帧'],replacing:['Replacing frame {0}','正在替换第 {0} 帧'],
+  didReplace:['Replaced frame {0} with {1}','已将第 {0} 帧替换为 {1}'],didInsert:['Inserted {1} at frame {0}','已将 {1} 插入第 {0} 帧的位置'],
+  editingFailed:['Couldn’t change the frame','帧编辑失败'],noChange:['Your sequence is unchanged.','原序列未改变。'],
+  counter:['{0} of {1} frames','共 {1} 帧，已处理 {0} 帧'],exporting:['Exporting {0}','正在导出 {0}'],exportFail:['Couldn’t export','导出失败'],
+  fallback:['MP4 is unavailable here. Try WebM.','当前浏览器无法导出 MP4，请使用 WebM。'],
+  tryWebm:['Try WebM or a smaller resolution.','请尝试 WebM 或较低的分辨率。'],smaller:['Try a smaller resolution.','请尝试较低的分辨率。'],
+  unknown:['The browser could not process this file.','浏览器无法处理此文件。'],
+  zipIncomplete:['This ZIP is incomplete or damaged. Make a new ZIP and try again.','ZIP 压缩包不完整或已损坏。请重新压缩后再试。'],
+  zipSize:['Use an ordinary single ZIP under 4 GB or choose the images directly.','请使用小于 4 GB 的普通非分卷 ZIP 压缩包，或直接选择图片。'],
+  zipDirectory:['The ZIP directory is damaged. Select the images directly.','压缩包目录已损坏，请直接选择图片。'],
+  zipEncrypted:['Extract encrypted or specially compressed files first. Then choose the images.','请先在设备上解压加密或特殊格式的压缩包，再选择图片。'],
+  zipEntry:['A file in the ZIP is invalid or larger than 96 MB.','压缩包中的文件无效或超过 96 MB。'],
+  zipDamaged:['A file inside the ZIP is damaged.','压缩包中的文件已损坏。'],unzip:['Extract the ZIP on your device first.','请先在设备上解压 ZIP 文件。'],
+  zipLimit:['This ZIP contains more than 400 images. Split it into smaller groups.','压缩包内的图片超过 400 张，请分组导入。'],
+  limit:['Choose up to 400 images per video. Your sequence is unchanged.','每个视频最多可选 400 张图片。原序列未改变。'],
+  imageSize:['“{0}” exceeds the 96 MB limit.','“{0}”超过了 96 MB 的大小限制。'],
+  noImages:['No supported images found. Select PNG, JPEG, WebP, AVIF or BMP files, or a ZIP containing them.','未找到支持的图片。请选择 PNG、JPEG、WebP、AVIF、BMP 图片或包含这些图片的 ZIP 压缩包。'],
+  imageFormat:['Choose one PNG, JPEG, WebP, BMP or AVIF image.','请选择一张 PNG、JPEG、WebP、BMP 或 AVIF 图片。'],
+  readError:['Could not read “{0}”. Check that it opens as a still image. If it is in a ZIP, try extracting it first.','无法读取“{0}”。请确认文件可作为静态图片打开。如文件在压缩包中，请先解压。'],
+  sampleFailed:['Could not load the sample ZIP. Try again or select your own files.','无法载入示例压缩包。请重试或选择自己的文件。'],
+  dimensions:['The image has no valid dimensions.','图片尺寸无效。'],
+  noAvc:['This encoder did not provide an AVC header.','编码器未提供 AVC 文件头。'],
+  tooLarge:['The video is too large.','视频文件过大。'],
+  webmFail:['This browser cannot encode WebM. Try a recent version of Chrome or Edge.','此浏览器无法编码 WebM，请尝试新版 Chrome 或 Edge。'],
+  vp8:['This browser did not return VP8 data. Try another format or browser.','此浏览器未返回 VP8 数据，请尝试其他格式或浏览器。'],
+  encoder:['The encoder changed the frame order or count.','编码器改变了帧的顺序或数量。']
+};
+function tr(key,...args){
+ const pair=strings[key];
+ if(!pair)throw Error('Missing translation '+key);
+ return pair[language==='zh'?1:0].replace(/\{(\d+)\}/g,(_,i)=>String(args[i]));
+}
+class ReelError extends Error{}
+const problem=(key,...args)=>new ReelError(tr(key,...args));
+const explain=e=>e instanceof ReelError?e.message:tr('unknown');
+
 // Read just the central directory. A frame is inflated only when it is requested.
 const imageName=/\.(png|jpe?g|jfif|webp|bmp|avif)$/i, zipName=/\.zip$/i;
 const names=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
@@ -571,42 +784,42 @@ function mimeFor(n){
 async function readZip(file){
   const tail=await readView(file.slice(-65557)); let at=tail.byteLength-22;
   while(at>=0&&(tail.getUint32(at,true)!==0x06054b50||at+22+tail.getUint16(at+20,true)!==tail.byteLength))at--;
-  if(at<0)throw Error('This ZIP is incomplete or damaged. Make a new ZIP and try again.');
+  if(at<0)throw problem('zipIncomplete');
   const n=tail.getUint16(at+10,true),size=tail.getUint32(at+12,true),start=tail.getUint32(at+16,true);
-  if(tail.getUint32(at+4,true)||n===65535||size>16777216||start+size>file.size)throw Error('Use a regular, single ZIP under 4 GB or select the images directly.');
+  if(tail.getUint32(at+4,true)||n===65535||size>16777216||start+size>file.size)throw problem('zipSize');
   const table=await readView(file.slice(start,start+size)),entries=[];
   for(let i=0,j=0;i<n;i++){
-    if(j+46>size||table.getUint32(j,true)!==0x02014b50)throw Error('The ZIP directory is damaged. Select the images directly.');
+    if(j+46>size||table.getUint32(j,true)!==0x02014b50)throw problem('zipDirectory');
     const bits=table.getUint16(j+8,true),method=table.getUint16(j+10,true),crc=table.getUint32(j+16,true),stored=table.getUint32(j+20,true),total=table.getUint32(j+24,true),len=table.getUint16(j+28,true),pos=table.getUint32(j+42,true);
     const path=new TextDecoder().decode(new Uint8Array(table.buffer,j+46,len)).replaceAll('\\','/');
     j+=46+len+table.getUint16(j+30,true)+table.getUint16(j+32,true);
     const name=path.split('/').pop();
     if(!imageName.test(name)||path.split('/').some(p=>p.startsWith('.')||p==='__MACOSX'))continue;
-    if(bits&1||![0,8].includes(method))throw Error('Unzip encrypted or specially compressed files first. Then select the images.');
-    if(total>maxFrameBytes||stored>maxFrameBytes||pos+30>start)throw Error('A ZIP entry is invalid or larger than 96 MB.');
+    if(bits&1||![0,8].includes(method))throw problem('zipEncrypted');
+    if(total>maxFrameBytes||stored>maxFrameBytes||pos+30>start)throw problem('zipEntry');
     entries.push({name,path,blob:async()=>{
       const local=await readView(file.slice(pos,pos+30));
       const offset=pos+30+local.getUint16(26,true)+local.getUint16(28,true);
-      if(local.getUint32(0,true)!==0x04034b50||offset+stored>start)throw Error('Invalid ZIP entry.');
+      if(local.getUint32(0,true)!==0x04034b50||offset+stored>start)throw problem('zipDamaged');
       const data=file.slice(offset,offset+stored,mimeFor(name));
       if(method===0){
-        if(stored!==total||checkCRC(new Uint8Array(await data.arrayBuffer()))!==crc)throw Error('Damaged ZIP entry.');
+        if(stored!==total||checkCRC(new Uint8Array(await data.arrayBuffer()))!==crc)throw problem('zipDamaged');
         return data;
       }
-      if(typeof DecompressionStream==='undefined')throw Error('Extract the ZIP on your device first.');
+      if(typeof DecompressionStream==='undefined')throw problem('unzip');
       const reader=data.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), bytes=new Uint8Array(total);
       let filled=0;
       try{
         while(true){
           const {done,value}=await reader.read(); if(done)break;
-          if(filled+value.length>total)throw Error('Invalid uncompressed size.');
+          if(filled+value.length>total)throw problem('zipDamaged');
           bytes.set(value,filled); filled+=value.length;
         }
       } finally { await reader.cancel().catch(()=>{}); }
-      if(filled!==total||checkCRC(bytes)!==crc)throw Error('Damaged ZIP entry.');
+      if(filled!==total||checkCRC(bytes)!==crc)throw problem('zipDamaged');
       return new Blob([bytes],{type:mimeFor(name)});
     }});
-    if(entries.length>400)throw Error('This ZIP has more than 400 images. Split it into smaller clips.');
+    if(entries.length>400)throw problem('zipLimit');
   }
   return entries;
 }
@@ -615,12 +828,12 @@ async function sortFiles(files){
   for(const file of files){
     if(zipName.test(file.name))list.push(...await readZip(file));
     else if(imageName.test(file.name)&&!file.name.startsWith('.')){
-      if(file.size>maxFrameBytes)throw Error(file.name+' exceeds the 96 MB per-image limit.');
+      if(file.size>maxFrameBytes)throw problem('imageSize',file.name);
       list.push({name:file.name,path:file.name,blob:async()=>file});
     }
-    if(list.length>400)throw Error('Choose up to 400 images per clip. Your previous sequence is unchanged.');
+    if(list.length>400)throw problem('limit');
   }
-  if(!list.length)throw Error('No supported images found. Choose PNG, JPG, WebP, AVIF or BMP files, or a ZIP containing them.');
+  if(!list.length)throw problem('noImages');
   return list.sort((a,b)=>names.compare(a.name,b.name)||names.compare(a.path,b.path)||a.path.localeCompare(b.path));
 }
 
@@ -633,7 +846,7 @@ function join(...arr){
   for(let a of arr){out.set(a,o);o+=a.byteLength}return out;
 }
 function mp4(samples,w,h,fps,avcc){
-  if(!avcc?.byteLength)throw Error('This encoder did not provide an AVC header. Try WebM.');
+  if(!avcc?.byteLength)throw problem('noAvc');
   const box=(id,...a)=>join(uint(8+a.reduce((s,b)=>s+b.byteLength,0)),ascii(id),...a);
   const full=(id,flags,...a)=>box(id,uint(flags),...a);
   const matrix=join(uint(65536),zeros(12),uint(65536),zeros(12),uint(0x40000000));
@@ -659,7 +872,7 @@ function mp4(samples,w,h,fps,avcc){
 }
 function webm(samples,w,h,fps){
   const id=x=>uint(x,Math.ceil(Math.log2(x+1)/8));
-  function size(n){for(let k=1;k<=7;k++)if(n<2**(7*k)-1)return uint(n+2**(7*k),k);throw Error('Video is too large.')}
+  function size(n){for(let k=1;k<=7;k++)if(n<2**(7*k)-1)return uint(n+2**(7*k),k);throw problem('tooLarge')}
   const el=(tag,...a)=>join(id(tag),size(a.reduce((s,b)=>s+b.length,0)),...a);
   const num=(tag,n,k=1)=>el(tag,uint(n,k));
   const dbl=(tag,v)=>{let a=zeros(8);new DataView(a.buffer).setFloat64(0,v);return el(tag,a)};
@@ -692,18 +905,18 @@ const message=(heading,txt)=>{$('warnTitle').textContent=heading;$('warnText').t
 function begin(text,total){
  stop();busy=true;cancelled=false;
  $('operation').textContent=text;$('progress').value=0;$('progress').max=total;
- $('progressText').textContent='Preparing…';$('cancel').disabled=false;
+ $('progressText').textContent=tr('preparing');$('cancel').disabled=false;
  $('busy').showModal();
 }
 function report(n,total){
- $('progressText').textContent=n+' of '+total+' frames';
+ $('progressText').textContent=tr('counter',n,total);
  $('progress').value=n;$('progress').max=total;
 }
-function check(run){if(run!==session||cancelled)throw new DOMException('Operation cancelled','AbortError')}
+function check(run){if(run!==session||cancelled)throw new DOMException(tr('cancel'),'AbortError')}
 function end(){
  busy=false;if($('busy').open)$('busy').close();
 }
-function abort(){cancelled=true;sampleRequest?.abort();$('cancel').disabled=true;$('progressText').textContent='Cancelling…'}
+function abort(){cancelled=true;sampleRequest?.abort();$('cancel').disabled=true;$('progressText').textContent=tr('cancelling')}
 $('busy').oncancel=e=>{e.preventDefault();abort()};$('cancel').onclick=abort;
 function getCanvas(w,h){const a=document.createElement('canvas');a.width=w;a.height=h;return a}
 async function decode(entry){
@@ -716,7 +929,7 @@ async function decode(entry){
    const img=new Image();
    url=URL.createObjectURL(file);img.src=url;await img.decode();return img;
  }catch(e){
-   throw Error('Could not read “'+entry.name+'”. Check that it opens as a still image. If it is in a ZIP, try extracting the images first.');
+   throw problem('readError',entry.name);
  }finally{if(url)URL.revokeObjectURL(url)}
 }
 function draw(context,img,pixel=false){
@@ -742,7 +955,7 @@ function sizeChoices(){
    const [w,h]=dimensions(mode),label=w+' × '+h;
    if(seen.has(label))continue;
    seen.add(label);
-   const prefix=mode==='src'?(Math.max(sourceW,sourceH)>3840||Math.min(sourceW,sourceH)>2160?'Fit':'Source'):Math.min(w,h)+'p';
+   const prefix=mode==='src'?(Math.max(sourceW,sourceH)>3840||Math.min(sourceW,sourceH)>2160?tr('fit'):tr('source')):Math.min(w,h)+'p';
    $('size').add(new Option(prefix+' · '+label,mode));
  }
 }
@@ -752,28 +965,37 @@ function renderFrame(frame,img,pw,ph,tw,th){
  frame.thumb=getCanvas(tw,th);
  draw(frame.thumb.getContext('2d',{alpha:false}),frame.preview);
 }
-function makeTile(frame,i){
+function makeTile(frame){
  const el=document.createElement('button');
  el.className=frame.edited?'tile edited':'tile';
- el.title=frame.path+(frame.edited?' · Replaced':'');
- el.setAttribute('aria-label','Frame '+(i+1)+', '+frame.name+(frame.edited?', replaced':''));
  const img=document.createElement('span');img.className='thumb';img.append(frame.thumb);
- const name=document.createElement('span');name.textContent=String(i+1).padStart(3,'0');
- el.append(img,name);el.onclick=()=>{stop();show(i)};frame.tile=el;return el;
+ const name=document.createElement('span');
+ el.append(img,name);el.onclick=()=>{stop();show(frames.indexOf(frame))};
+ frame.tile=el;return el;
 }
-function makeStrip(){
- $('strip').replaceChildren(...frames.map(makeTile));$('strip').scrollLeft=0;
+function makeStrip(selected=0,keepScroll=false){
+ const x=keepScroll?$('strip').scrollLeft:0;
+ const tiles=frames.map((frame,i)=>{
+   const tile=frame.tile||makeTile(frame);
+   tile.removeAttribute('aria-current');describeTile(frame,i);return tile;
+ });
+ $('strip').replaceChildren(...tiles);$('strip').scrollLeft=x;
  $('count').textContent=frames.length;
  $('scrub').max=frames.length-1;
  $('reverse').setAttribute('aria-pressed',flipped);$('reverse').disabled=frames.length<2;
  $('scrub').disabled=frames.length<2;$('play').disabled=$('stage').disabled=frames.length<2;
  $('prev').disabled=$('next').disabled=frames.length<2;
- show(0);requestAnimationFrame(scrollState);
+ for(const op of ['append','before','after']){
+   $(op+'Picker').disabled=!canInsert();
+   $(op+'Control').classList.toggle('disabled',!canInsert());
+ }
+ $('limitInfo').hidden=canInsert();
+ show(selected);requestAnimationFrame(scrollState);
 }
 async function load(files,sample=false){
  if(busy||(!sample&&!files.length))return;
  const run=session;
- begin(sample?'Loading sample':'Importing images',1);
+ begin(tr(sample?'loadingSample':'importing'),1);
  let candidate=[];
  try{
   if(sample){
@@ -781,7 +1003,7 @@ async function load(files,sample=false){
     sampleRequest=controller;
     try{
       const res=await fetch($('guideZip').href,{cache:'no-store',signal:controller.signal});
-      if(!res.ok)throw Error('Cannot load the sample ZIP. Try again or select your own files.');
+      if(!res.ok)throw problem('sampleFailed');
       files=[new File([await res.blob()],'Maze_Run_40_Frames.zip',{type:'application/zip'})];
     }finally{if(sampleRequest===controller)sampleRequest=null}
     check(run);
@@ -790,7 +1012,7 @@ async function load(files,sample=false){
   check(run);
   const head=await decode(candidate[0]);
   const w=head.width,h=head.height;
-  if(!w||!h){head.close?.();throw Error('This image has no dimensions.')}
+  if(!w||!h){head.close?.();throw problem('dimensions')}
   const factor=Math.min(1,1280/Math.max(w,h),Math.sqrt(14e6/(w*h*candidate.length)));
   const pw=even(w*factor),ph=even(h*factor),ts=Math.min(184/w,104/h);
   $('progress').max=candidate.length;
@@ -805,8 +1027,9 @@ async function load(files,sample=false){
   }
   check(run);
   forgetExport();release(frames);frames=candidate;candidate=[];sourceW=w;sourceH=h;flipped=false;idx=0;
-  $('title').textContent=sample?'Maze Run':files.length===1?files[0].name.replace(/\.[^.]+$/,'').replaceAll('_',' '):'Image sequence';
-  $('sampleTag').hidden=!sample;$('sampleTag').textContent='Sample';$('editResult').textContent='';
+  sampleProject=sample;modified=false;
+  projectName=!sample&&files.length===1&&zipName.test(files[0].name)?files[0].name.replace(/\.zip$/i,'').replaceAll('_',' '):'';
+  titleText();$('editResult').textContent='';$('limitInfo').hidden=canInsert();
   $('start').hidden=true;$('editor').hidden=false;
   movePickers(true);
   $('screen').width=pw;$('screen').height=ph;
@@ -816,48 +1039,132 @@ async function load(files,sample=false){
   $('title').focus({preventScroll:true});
  }catch(e){
    release(candidate);if(run!==session)return;end();
-   if(e.name!=='AbortError')message('Couldn’t import',e.message);
+   if(e.name!=='AbortError')message(tr('failedImport'),explain(e));
  }
 }
-function movePickers(editing){
- const parent=$(editing?'editorControls':'startControls');
- if($('pickers').parentNode!==parent)parent.append($('pickers'));
- const zip=editing?'New ZIP':'Choose ZIP',images=editing?'New images':'Choose images';
- $('zipControl').querySelector('span').textContent=zip;$('zipPicker').setAttribute('aria-label',zip);
- $('imageControl').querySelector('span').textContent=images;$('imagePicker').setAttribute('aria-label',images);
- $('zipPicker').title=editing?'Replace all frames from a ZIP':zip;
- $('imagePicker').title=editing?'Replace all frames with new images':images;
+let projectName='',sampleProject=false,modified=false;
+const canInsert=()=>frames.length<400;
+function titleText(){
+ $('title').textContent=sampleProject?tr('demoName'):projectName||tr('sequence');
+ $('sampleTag').textContent=tr(modified?'edited':'sample');
+ $('sampleTag').hidden=!modified&&!sampleProject;
 }
-async function replaceFrame(file,position){
- if(busy||!frames[position])return;
- const run=session,previous=frames[position];
+function showActionLabels(){
+ const playKey=playing?'pause':'play';
+ $('play').title=tr(playKey+'Key');
+ $('play').setAttribute('aria-label',tr(playKey));
+ $('stage').setAttribute('aria-label',tr(playKey+'Preview'));
+ const full=$('player').classList.contains('full');
+ $('expand').title=tr(full?'contract':'expand');
+ $('expand').setAttribute('aria-label',$('expand').title);
+}
+function updatePosition(){
+ $('position').textContent=tr('progress',idx+1,frames.length);
+ $('scrub').setAttribute('aria-valuetext',$('position').textContent);
+ for(const action of ['before','after','append','replace']){
+   const tip=action!=='replace'&&!canInsert()?tr('full'):tr(action+'Tip',idx+1);
+   $(action+'Picker').title=tip;
+   $(action+'Control').title=tip;
+ }
+}
+function describeTile(frame,i){
+ const status=frame.edited?' · '+tr(frame.edited):'';
+ frame.tile.title=frame.path+status;
+ frame.tile.setAttribute('aria-label',tr('frame',i+1)+', '+frame.name+status);
+ frame.tile.lastElementChild.textContent=String(i+1).padStart(3,'0');
+}
+function writeDuration(){
+ $('duration').textContent=tr('seconds',(frames.length/rate).toFixed(2));
+ $('end').textContent=time(frames.length/rate);
+ $('now').textContent=time(idx/rate);
+}
+function applyLanguage(next,updateURL=false){
+ language=next;
+ document.documentElement.lang=language==='zh'?'zh-Hans':'en';
+ document.title='Framepath · '+tr('product');
+ $('english').setAttribute('aria-pressed',language==='en');
+ $('chinese').setAttribute('aria-pressed',language==='zh');
+ for(const node of document.querySelectorAll('[data-t]'))node.textContent=tr(node.dataset.t);
+ for(const node of document.querySelectorAll('[data-aria]'))node.setAttribute('aria-label',tr(node.dataset.aria));
+ for(const node of document.querySelectorAll('[data-tip]'))node.title=tr(node.dataset.tip);
+ $('dropText').textContent=tr(frames.length?'dropNew':'drop');
+ $('editResult').textContent='';
+ $('encodingNote').textContent=tr('fallback');
+ showActionLabels();
+ if(frames.length){
+   const resolution=$('size').value;
+   sizeChoices();$('size').value=resolution;
+   titleText();writeDuration();updatePosition();frames.forEach(describeTile);
+   requestAnimationFrame(scrollState);
+ }
+ if(updateURL){
+   const url=new URL(location.href);url.searchParams.set('lang',language);
+   try{history.replaceState(null,'',url)}catch{}
+ }
+}
+$('english').onclick=()=>applyLanguage('en',true);
+$('chinese').onclick=()=>applyLanguage('zh',true);
+
+function movePickers(editing){
+ const parent=$(editing?'newControls':'startControls');
+ if($('importInputs').parentNode!==parent)parent.append($('importInputs'));
+ $('dropText').textContent=tr(editing?'dropNew':'drop');
+}
+$('newReel').onclick=()=>{stop();$('newDialog').showModal()};
+
+// Keep the thumbnails and preview cache bounded when growing a one-image reel.
+// Export always decodes the original files at full resolution.
+function roomForNextPreview(){
+ const screen=$('screen'),pw=screen.width,ph=screen.height,n=frames.length+1;
+ if(pw*ph*n<=14500000)return [pw,ph];
+ const target=Math.min(400,Math.ceil(n*1.6));
+ const scale=Math.min(1,Math.sqrt(13800000/(sourceW*sourceH*target)));
+ const w=even(sourceW*scale),h=even(sourceH*scale);
+ if(w>=pw&&h>=ph)return [pw,ph];
+ for(const frame of frames){
+   const prev=frame.preview,next=getCanvas(w,h);
+   const gc=next.getContext('2d',{alpha:false});
+   gc.imageSmoothingQuality='high';gc.drawImage(prev,0,0,w,h);
+   frame.preview=next;prev.width=prev.height=1;
+ }
+ screen.width=w;screen.height=h;
+ return [w,h];
+}
+async function editFrame(file,action,selected){
+ if(busy||!frames[selected])return;
+ const run=session,replacing=action==='replace';
+ const position=action==='append'?frames.length:selected+(action==='after'?1:0);
+ if(!replacing&&!canInsert()){message(tr('editingFailed'),tr('full'));return}
  let candidate=null;
- begin('Replacing frame '+(position+1),1);
+ begin(tr(replacing?'replacing':'inserting',position+1),1);
  try{
-   if(!imageName.test(file.name))throw Error('Choose one PNG, JPEG, WebP, BMP or AVIF image.');
-   if(file.size>maxFrameBytes)throw Error('Choose an image smaller than 96 MB.');
-   candidate={name:file.name,path:file.name,blob:async()=>file,edited:true,pixel:false};
+   if(!imageName.test(file.name))throw problem('imageFormat');
+   if(file.size>maxFrameBytes)throw problem('imageSize',file.name);
+   candidate={name:file.name,path:file.name,blob:async()=>file,edited:replacing?'replaced':'inserted',pixel:false};
    const img=await decode(candidate);
    try{
      check(run);
-     if(!img.width||!img.height)throw Error('The selected image has no dimensions.');
-     renderFrame(candidate,img,previous.preview.width,previous.preview.height,previous.thumb.width,previous.thumb.height);
+     if(!img.width||!img.height)throw problem('dimensions');
+     const [w,h]=replacing?[$('screen').width,$('screen').height]:roomForNextPreview();
+     const thumb=frames[selected].thumb;
+     renderFrame(candidate,img,w,h,thumb.width,thumb.height);
    }finally{img.close?.()}
    check(run);
-   // Preserve the slot, timeline and original output geometry even for frame 1.
-   const tile=makeTile(candidate,position);
-   previous.tile.replaceWith(tile);frames[position]=candidate;candidate=null;
-   forgetExport();release([previous]);
-   $('sampleTag').hidden=false;$('sampleTag').textContent='Edited';
-   show(position);end();
-   $('editResult').textContent='Replaced frame '+(position+1)+' with '+file.name;
+   // A manual edit is positional. Never sort the user's reel again.
+   const removed=frames.splice(position,replacing?1:0,candidate);
+   candidate=null;
+   forgetExport();release(removed);
+   modified=true;titleText();makeStrip(position,true);
+   writeDuration();end();
+   $('editResult').textContent=tr(replacing?'didReplace':'didInsert',position+1,file.name);
  }catch(e){
    if(candidate)release([candidate]);
    if(run!==session)return;
-   end();
-   if(e.name!=='AbortError')message('Couldn’t replace frame',e.message+' The original frame is unchanged.');
+   end();show(selected);
+   if(e.name!=='AbortError')message(tr('editingFailed'),explain(e)+' '+tr('noChange'));
  }
 }
+
 // Do not forward a synthetic click to a hidden input. ZIP, photos and
 // unfiltered document selection use separate, directly tappable controls.
 const inputs=Array.from(document.querySelectorAll('input[type=file]'));
@@ -868,8 +1175,11 @@ for(const input of inputs){
    const files=Array.from(input.files||[]);
    input.value='';
    if(!files.length)return;
-   if(input===$('replacePicker'))replaceFrame(files[0],idx);
-   else load(files);
+   if(input.dataset.action)editFrame(files[0],input.dataset.action,idx);
+   else{
+     if($('newDialog').open)$('newDialog').close();
+     load(files);
+   }
  });
 }
 $('help').onclick=()=>{stop();$('guide').showModal()};
@@ -892,11 +1202,11 @@ function show(i){
  if(!frames.length)return;
  frames[idx]?.tile?.removeAttribute('aria-current');
  idx=Math.min(frames.length-1,Math.max(0,i));let f=frames[idx];f.tile.setAttribute('aria-current','true');
- $('position').textContent=idx+1;
+ updatePosition();
  $('screen').style.imageRendering=f.pixel?'pixelated':'auto';
  ctx.drawImage(f.preview,0,0);$('current').title=$('current').textContent=f.name;$('now').textContent=time(idx/rate);
  $('scrub').value=idx;$('scrub').style.setProperty('--at',100*idx/Math.max(1,frames.length-1)+'%');
- $('scrub').setAttribute('aria-valuetext','Frame '+(idx+1)+' of '+frames.length);
+
  const strip=$('strip'),r=f.tile.getBoundingClientRect(),s=strip.getBoundingClientRect();
  if(r.right>s.right+1)strip.scrollLeft+=r.right-s.right+2;
  else if(r.left<s.left-1)strip.scrollLeft+=r.left-s.left-2;
@@ -907,14 +1217,14 @@ function scrollState(){
 $('strip').addEventListener('scroll',scrollState);window.addEventListener('resize',scrollState);
 for(let id of ['back','forward'])$(id).onclick=()=>{stop();$('strip').scrollBy({left:(id==='back'?-1:1)*$('strip').clientWidth*.85,behavior:'smooth'})};
 function stop(){
- playing=false;cancelAnimationFrame(raf);icon('play','play');$('play').title='Play (space)';$('play').setAttribute('aria-label','Play');$('stage').setAttribute('aria-label','Play preview')
+ playing=false;cancelAnimationFrame(raf);icon('play','play');showActionLabels();
 }
 function play(){
  if(playing){stop();return}
  if(frames.length<2||busy)return;
  if(idx===frames.length-1)show(0);
  playing=true;startTime=performance.now()-idx*1000/rate;
- icon('play','pause');$('play').title='Pause (space)';$('play').setAttribute('aria-label','Pause');$('stage').setAttribute('aria-label','Pause preview');
+ icon('play','pause');showActionLabels();
  function advance(t){
    if(!playing)return;
    const n=Math.max(0,Math.floor((t-startTime)*rate/1000));
@@ -931,8 +1241,7 @@ $('loop').onclick=()=>{$('loop').setAttribute('aria-pressed',looping=!looping)};
 $('reverse').onclick=()=>{stop();flipped=!flipped;frames.reverse();makeStrip()};
 function fullState(expanded){
  $('player').classList.toggle('full',expanded);document.body.style.overflow=expanded?'hidden':'';
- icon('expand',expanded?'contract':'expand');$('expand').title=expanded?'Exit full screen':'Full screen';
- $('expand').setAttribute('aria-label',$('expand').title);
+ icon('expand',expanded?'contract':'expand');showActionLabels();
 }
 $('expand').onclick=async()=>{
  if(document.fullscreenElement)return document.exitFullscreen();
@@ -950,8 +1259,7 @@ document.addEventListener('keydown',e=>{
 function updateRate(n){
  const was=playing;stop();rate=Math.max(1,Math.min(60,Math.round(n)||rate));
  $('fps').value=rate;$('minus').disabled=rate===1;$('plus').disabled=rate===60;
- $('end').textContent=time(frames.length/rate);$('now').textContent=time(idx/rate);
- $('duration').textContent=(frames.length/rate).toFixed(2)+' s';
+ writeDuration();
  if(was)play();probe();
 }
 $('fps').onchange=e=>updateRate(+e.target.value);
@@ -979,24 +1287,24 @@ async function probe(){
  $('format').options[0].disabled=!support;
  if(!support)$('format').value='webm';
  $('encodingNote').hidden=!!support;
- $('encodingNote').textContent=support?'':'MP4 encoding is unavailable here. WebM will work in most browsers.';
+ $('encodingNote').textContent=support?'':tr('fallback');
  $('export').disabled=!frames.length;
 }
 async function vp8Still(c){
  const b=await new Promise(resolve=>c.toBlob(resolve,'image/webp',.94));
- if(!b||b.type!=='image/webp')throw Error('This browser cannot encode WebM. Open the tool in a recent version of Chrome or Edge.');
+ if(!b||b.type!=='image/webp')throw problem('webmFail');
  const a=new Uint8Array(await b.arrayBuffer()),d=new DataView(a.buffer);
  for(let i=12;i+8<=a.length;){
   const len=d.getUint32(i+4,true);
   if(d.getUint32(i)===0x56503820)return a.slice(i+8,i+8+len);
   i+=8+len+(len%2);
  }
- throw Error('This browser did not return VP8 data. Try another format or browser.');
+ throw problem('vp8');
 }
 async function encode(fmt,sequence,w,h,fps,run,soft=false){
  const canvas=getCanvas(w,h),context=canvas.getContext('2d',{alpha:false});
  const cfg=soft?null:await configFor(fmt,w,h,fps);check(run);
- if(!cfg&&fmt==='mp4')throw Error('MP4 is unavailable. Choose WebM or try another resolution.');
+ if(!cfg&&fmt==='mp4')throw problem('fallback');
  let encoder,err,header;
  const samples=[];
  try{
@@ -1024,7 +1332,7 @@ async function encode(fmt,sequence,w,h,fps,run,soft=false){
    }
    if(encoder)await encoder.flush();
    check(run);if(err)throw err;
-   if(samples.length!==sequence.length||samples.some((v,i)=>i&&v.t<samples[i-1].t))throw Error('The browser encoder changed the frame sequence. Try WebM or another size.');
+   if(samples.length!==sequence.length||samples.some((v,i)=>i&&v.t<samples[i-1].t))throw problem('encoder');
    return fmt==='mp4'?mp4(samples,w,h,fps,header):webm(samples,w,h,fps);
  }finally{
    if(encoder&&encoder.state!=='closed')encoder.close();
@@ -1034,7 +1342,8 @@ async function encode(fmt,sequence,w,h,fps,run,soft=false){
 async function exportVideo(){
  if(!frames.length||busy)return;
  const run=session,fmt=$('format').value,[w,h]=dimensions(),n=frames.length;
- begin('Exporting '+fmt.toUpperCase(),n);
+ const formatName=fmt==='mp4'?'MP4':'WebM';
+ begin(tr('exporting',formatName),n);
  try{
   await tick();check(run);
   let blob;
@@ -1048,11 +1357,11 @@ async function exportVideo(){
   $('result').src=savedURL;$('save').href=savedURL;
   const name=$('title').textContent.replace(/[^\p{L}\p{N}.-]+/gu,'_').slice(0,90)||'clip';
   $('save').download=name+'_'+rate+'fps.'+fmt;
-  $('save').querySelector('span').textContent='Download '+fmt.toUpperCase();
-  $('details').textContent=w+' × '+h+'  ·  '+n+' frames  ·  '+rate+' fps  ·  '+(n/rate).toFixed(2)+' s  ·  '+(blob.size<1e6?Math.ceil(blob.size/1000)+' KB':(blob.size/1e6).toFixed(2)+' MB');
+  $('save').querySelector('span').textContent=tr('download',formatName);
+  $('details').textContent=[w+' × '+h,n===1?tr('oneFrame'):tr('frameCount',n),rate+' '+tr('fps'),tr('seconds',(n/rate).toFixed(2)),blob.size<1e6?Math.ceil(blob.size/1000)+' KB':(blob.size/1e6).toFixed(2)+' MB'].join(' · ');
   $('done').showModal();
  }catch(e){
-  if(run!==session)return;end();if(!cancelled)message('Couldn’t export',e.message+(fmt==='mp4'?' Try WebM or a smaller resolution.':' Try a smaller resolution.'));
+  if(run!==session)return;end();if(!cancelled)message(tr('exportFail'),explain(e)+' '+tr(fmt==='mp4'?'tryWebm':'smaller'));
  }
 }
 $('done').onclose=()=>$('result').pause();
@@ -1075,14 +1384,14 @@ function resetWorkspace(){
  forgetExport();release(frames);frames=[];idx=0;flipped=false;
  sourceW=640;sourceH=360;rate=10;looping=true;
  $('editor').hidden=true;$('start').hidden=false;
- movePickers(false);$('position').textContent='1';$('current').title=$('editResult').textContent='';
+ projectName='';modified=sampleProject=false;movePickers(false);$('position').textContent='';$('current').title=$('editResult').textContent='';
  $('strip').replaceChildren();$('screen').width=$('screen').height=1;
  $('title').textContent=$('current').textContent=$('warnText').textContent=$('progressText').textContent='';
- $('count').textContent='0';$('duration').textContent='0.00 s';$('sampleTag').hidden=true;
+ $('count').textContent='0';$('duration').textContent=tr('seconds','0.00');$('sampleTag').hidden=true;
  $('now').textContent=$('end').textContent=time(0);$('scrub').max=$('scrub').value=0;
  $('scrub').removeAttribute('aria-valuetext');$('scrub').style.setProperty('--at','0%');
  $('loop').setAttribute('aria-pressed','true');$('reverse').setAttribute('aria-pressed','false');
- $('size').replaceChildren(new Option('Source','src'));$('format').options[0].disabled=false;
+ $('size').replaceChildren(new Option(tr('source'),'src'));$('format').options[0].disabled=false;
  $('format').value='mp4';$('fps').value=rate;$('encodingNote').hidden=true;$('export').disabled=true;
  dragCount=0;$('drag').hidden=true;
 }
@@ -1093,6 +1402,7 @@ window.addEventListener('pageshow',event=>{
  // Also discard any file selection restored by the browser on a fresh load.
  for(const input of inputs)input.value='';
 });
+applyLanguage(language);
 resetWorkspace();
 
 </script>
