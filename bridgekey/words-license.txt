@@ -1,0 +1,23 @@
+BridgeKey English keyboard dictionary
+
+Adapted from “Lists of the most frequently used (top) English words”
+by David Atkinson (david47k), top-english-wordlists,
+top_english_words_lower_20000.txt, revision b7585f32cee8e140001054ad5b0bbf373245c360.
+https://github.com/david47k/top-english-wordlists/tree/b7585f32cee8e140001054ad5b0bbf373245c360
+
+Source compilation: Google Books Ngram Exports, English 1-grams,
+version 20120701, compiled by Google. Atkinson ranked a subset from 1950 onward.
+https://storage.googleapis.com/books/ngrams/books/datasetsv3.html
+
+Both sources and BridgeKey’s adapted word data are available under
+Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+https://creativecommons.org/licenses/by/3.0/
+https://creativecommons.org/licenses/by/3.0/legalcode
+
+BridgeKey filtered words and fragments, added and prioritized everyday
+messaging terms, removed duplicates, selected 10,000 entries, and built
+prefix and swipe indexes. The adapted list is included as plain words.txt.
+The data license applies to that list and the word data in english.idx and
+glide.idx. No further restrictions on reuse of that data are imposed by
+BridgeKey. Other software and assets have separate terms. The data is
+provided without warranty. No endorsement by the source authors is implied.
